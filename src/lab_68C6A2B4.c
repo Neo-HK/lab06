@@ -1,6 +1,37 @@
 #include <stdio.h>
 
 // TODO: write your code here
+#define MAX_NUM_EMPLOYEE 3
+
+struct Employee
+{
+    int employeeID;
+    char name[50];
+    float salary;
+} employees[MAX_NUM_EMPLOYEE];
+
+int highestSalary(struct Employee employees[])
+{
+    int index_of_highest_salary = 0;
+    for (int i = 1; i < MAX_NUM_EMPLOYEE; i++)
+    {
+        if (employees[i].salary > employees[index_of_highest_salary].salary)
+        {
+            index_of_highest_salary = i;
+        }
+    }
+    return index_of_highest_salary;
+}
+
+float averageSalary(struct Employee employees[])
+{
+    float total_salary = 0;
+    for (int i = 0; i < MAX_NUM_EMPLOYEE; i++)
+    {
+        total_salary += employees[i].salary;
+    }
+    return total_salary / MAX_NUM_EMPLOYEE;
+}
 
 // DO NOT change the code below
 void fillInformation( struct Employee employees[] )
